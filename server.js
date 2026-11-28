@@ -1,9 +1,12 @@
 const express = require('express');
-const students = require('./data/students');
-console.log(students);
+
 const app = express();
 
 const PORT = 3000;
+
+const studentRoutes = require('./routes/students');
+
+app.use('/api/students', studentRoutes);
 
 app.get('/', (req, res) => {
     res.send('Student Management API is running!');
