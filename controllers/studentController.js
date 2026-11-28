@@ -93,11 +93,34 @@ const patchStudent =(req,res)=>{
         data: updatedStudent
     });
 };
+const deleteStudent = (req, res) => {
+    const id = Number(req.params.id);
+
+    const studentIndex = students.findIndex(
+        student => student.id === id
+    );
+
+    if (studentIndex === -1) {
+        return res.status(404).json({
+            success: false,
+            message: 'Student not found'
+        });
+    }
+
+    const deletedStudent = students.splice(studentIndex, 1);
+
+    res.status(200).json({
+        success: true,
+        message: 'Student deleted successfully',
+        data: deletedStudent[0]
+    });
+};
 
 module.exports = {
     getAllStudents,
     getStudentById,
     createStudent,
     updateStudent,
-    patchStudent
+    patchStudent,
+    deleteStudent
 };
