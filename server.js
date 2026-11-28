@@ -1,5 +1,6 @@
 const express = require('express');
-
+const students = require('./data/students');
+console.log(students);
 const app = express();
 
 const PORT = 3000;
