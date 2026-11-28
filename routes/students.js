@@ -6,12 +6,14 @@ const {
     getAllStudents,
     getStudentById,
     createStudent,
-    updateStudent
+    updateStudent,
+    patchStudent
 } = require('../controllers/studentController');
 
 router.get('/', getAllStudents);
 router.get('/:id', getStudentById);
 router.post('/', createStudent);
 router.put('/:id', updateStudent);
+router.patch('/:id', patchStudent);
 
 module.exports = router;

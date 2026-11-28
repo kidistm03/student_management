@@ -68,9 +68,36 @@ const updateStudent = (req, res) => {
     });
 };
 
+const patchStudent =(req,res)=>{
+    const id =Number(req.params.id);
+
+    const studentIndex = students.findIndex(student=>student.id == id);
+
+    if (studentIndex === -1){
+        return res.status(404) . json ({
+            success:false,
+            message : 'Student not found'
+        });
+    }
+    const updatedStudent ={
+        ...students[studentIndex],
+        ...req.body,
+        id: id
+    };
+
+    students[studentIndex] = updatedStudent;
+
+    res.status(200) .json({
+        success:true,
+        message: 'Student updated successfully',
+        data: updatedStudent
+    });
+};
+
 module.exports = {
     getAllStudents,
     getStudentById,
     createStudent,
-    updateStudent
+    updateStudent,
+    patchStudent
 };
