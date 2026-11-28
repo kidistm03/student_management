@@ -28,7 +28,6 @@ const getStudentById = (req, res) => {
 const createStudent = (req, res) => {
     const newStudent = {
         ...req.body,
-        // Generate the ID
         id: students.length > 0
             ? Math.max(...students.map(student => student.id)) + 1
             : 1
@@ -43,8 +42,35 @@ const createStudent = (req, res) => {
     });
 };
 
+const updateStudent = (req, res) => {
+    const id = Number(req.params.id);
+
+    const studentIndex = students.findIndex(student => student.id === id);
+
+    if (studentIndex === -1) {
+        return res.status(404).json({
+            success: false,
+            message: 'Student not found'
+        });
+    }
+
+    const updatedStudent = {
+        ...req.body,
+        id: id
+    };
+
+    students[studentIndex] = updatedStudent;
+
+    res.status(200).json({
+        success: true,
+        message: 'Student updated successfully',
+        data: updatedStudent
+    });
+};
+
 module.exports = {
     getAllStudents,
     getStudentById,
-    createStudent
+    createStudent,
+    updateStudent
 };
