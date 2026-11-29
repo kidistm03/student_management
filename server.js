@@ -1,7 +1,9 @@
 const express = require('express');
+const logger = require('./middleware/logger');
 
 const app = express();
 app.use(express.json());
+app.use(logger);
 const PORT = 3000;
 
 const studentRoutes = require('./routes/students');
