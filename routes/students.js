@@ -1,5 +1,5 @@
 const express = require('express');
-
+const validateStudent = require('../middleware/validateStudent');
 const router = express.Router();
 
 const {
@@ -18,8 +18,8 @@ router.get('/search', searchStudents);
 router.get('/stats', getStudentStats);
 router.get('/:id', getStudentById);
 
-router.post('/', createStudent);
-router.put('/:id', updateStudent);
+router.post('/', validateStudent, createStudent);
+router.put('/:id', validateStudent, updateStudent);
 router.patch('/:id', patchStudent);
 router.delete('/:id', deleteStudent);
 
