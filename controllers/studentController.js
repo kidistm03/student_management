@@ -116,11 +116,60 @@ const deleteStudent = (req, res) => {
     });
 };
 
+const searchStudents = (req, res) => {
+    const { search, status, course, minGpa, maxGpa } = req.query;
+
+    let filteredStudents = students;
+
+    // Search by name or email
+    if (search) {
+        filteredStudents = filteredStudents.filter(student =>
+            student.name.toLowerCase().includes(search.toLowerCase()) ||
+            student.email.toLowerCase().includes(search.toLowerCase())
+        );
+    }
+
+    // Filter by status
+    if (status) {
+        filteredStudents = filteredStudents.filter(student =>
+            student.status.toLowerCase() === status.toLowerCase()
+        );
+    }
+
+    // Filter by course
+    if (course) {
+        filteredStudents = filteredStudents.filter(student =>
+            student.course.toLowerCase().includes(course.toLowerCase())
+        );
+    }
+
+    // Filter by minimum GPA
+    if (minGpa !== undefined) {
+        filteredStudents = filteredStudents.filter(student =>
+            student.gpa >= Number(minGpa)
+        );
+    }
+
+    // Filter by maximum GPA
+    if (maxGpa !== undefined) {
+        filteredStudents = filteredStudents.filter(student =>
+            student.gpa <= Number(maxGpa)
+        );
+    }
+
+    res.status(200).json({
+        success: true,
+        count: filteredStudents.length,
+        data: filteredStudents
+    });
+};
+
 module.exports = {
     getAllStudents,
     getStudentById,
     createStudent,
     updateStudent,
     patchStudent,
-    deleteStudent
+    deleteStudent,
+    searchStudents
 };

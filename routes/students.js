@@ -8,14 +8,17 @@ const {
     createStudent,
     updateStudent,
     patchStudent,
-    deleteStudent
+    deleteStudent,
+    searchStudents
 } = require('../controllers/studentController');
 
 router.get('/', getAllStudents);
+router.get('/search', searchStudents);
 router.get('/:id', getStudentById);
+
 router.post('/', createStudent);
 router.put('/:id', updateStudent);
 router.patch('/:id', patchStudent);
-router.delete('/:id' , deleteStudent);
+router.delete('/:id', deleteStudent);
 
 module.exports = router;
