@@ -9,11 +9,13 @@ const {
     updateStudent,
     patchStudent,
     deleteStudent,
-    searchStudents
+    searchStudents,
+    getStudentStats
 } = require('../controllers/studentController');
 
 router.get('/', getAllStudents);
 router.get('/search', searchStudents);
+router.get('/stats', getStudentStats);
 router.get('/:id', getStudentById);
 
 router.post('/', createStudent);

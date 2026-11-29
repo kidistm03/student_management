@@ -164,6 +164,33 @@ const searchStudents = (req, res) => {
     });
 };
 
+const getStudentStats = (req, res) => {
+    const totalStudents = students.length;
+
+    const averageGPA = totalStudents > 0
+        ? students.reduce((sum, student) => sum + student.gpa, 0) / totalStudents
+        : 0;
+
+    const studentsByCourse = {};
+
+    students.forEach(student => {
+        if (studentsByCourse[student.course]) {
+            studentsByCourse[student.course]++;
+        } else {
+            studentsByCourse[student.course] = 1;
+        }
+    });
+
+    res.status(200).json({
+        success: true,
+        data: {
+            totalStudents,
+            averageGPA: Number(averageGPA.toFixed(2)),
+            studentsByCourse
+        }
+    });
+};
+
 module.exports = {
     getAllStudents,
     getStudentById,
@@ -171,5 +198,6 @@ module.exports = {
     updateStudent,
     patchStudent,
     deleteStudent,
-    searchStudents
+    searchStudents,
+    getStudentStats
 };
